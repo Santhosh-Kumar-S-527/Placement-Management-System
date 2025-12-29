@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Add button styles for Accept/Reject */
+        .btn-success { background-color: #22c55e; }
+        .btn-success:hover { background-color: #16a34a; }
+        .btn-small { padding: 8px 12px; font-size: 0.9rem; width: auto; margin: 0 5px; }
+        .status-applied { color: #fbbf24; }
+        .status-accepted { color: #22c55e; }
+        .status-rejected { color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="company.html">Manage Companies</a>
+      <a href="drive.html">Manage Drives</a>
+      <a href="results.html">View Results</a>
+    </nav>
+
+    <div class="container">
+        <h2 style="text-align: center;">Manage Student Applications</h2>
+        
+        <table class="company-table">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Company ID</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="applicationsList">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        const base = "http://localhost:8081/api";
+        const token = localStorage.getItem("token");
+
+        // Redirect if not logged in
+        if (!token) {
+            alert("Please log in first!");
+            window.location.href = "login.html";
+        }
+
+        async function loadApplications() {
+            const table = document.getElementById("applicationsList");
+            table.innerHTML = `<tr><td colspan="4">Loading...</td></tr>`;
+
+            try {
+                const res = await fetch(`${base}/applications`, {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+
+                if (!res.ok) {
+                    throw new Error("Failed to fetch applications");
+                }
+
+                const applications = await res.json();
+                
+                if (applications.length === 0) {
+                    table.innerHTML = `<tr><td colspan="4" style="text-align: center;">No applications found.</td></tr>`;
+                    return;
+                }
+
+                table.innerHTML = applications.map(app => `
+                    <tr>
+                        <td>${app.user.id}</td>
+                        <td>${app.company.id}</td>
+                        <td>
+                            <strong class="status-${app.status.toLowerCase()}">${app.status}</strong>
+                        </td>
+                        <td>
+                            ${app.status === 'Applied' ? `
+                                <button class="btn-small btn-success" onclick="updateStatus(${app.id}, 'Accepted')">Accept</button>
+                                <button class="btn-small btn-danger" onclick="updateStatus(${app.id}, 'Rejected')">Reject</button>
+                            ` : 'Complete'}
+                        </td>
+                    </tr>
+                `).join("");
+
+            } catch (err) {
+                console.error("Error:", err);
+                table.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--danger);">${err.message}</td></tr>`;
+            }
+        }
+
+        async function updateStatus(applicationId, newStatus) {
+            if (!confirm(`Are you sure you want to set this application to "${newStatus}"?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`${base}/applications/${applicationId}`, {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (!res.ok) {
+                    throw new Error("Failed to update status");
+                }
+                
+                // Refresh the list to show the change
+                loadApplications();
+
+            } catch (err) {
+                console.error("Update Error:", err);
+                alert(err.message);
+            }
+        }
+
+        // Load on page start
+        window.onload = loadApplications;
+    </script>
+</body>
+</html>

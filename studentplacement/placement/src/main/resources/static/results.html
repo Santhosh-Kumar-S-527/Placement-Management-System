@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Placement Results</title>
+  <link rel="stylesheet" href="css/style.css"> </head>
+<body>
+<nav>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="company.html">Companies</a>
+  <a href="drive.html">Drives</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="container">
+  <h2>Placement Results</h2>
+  <input id="resUserId" placeholder="User ID">
+  <input id="resCompanyId" placeholder="Company ID">
+  <input id="resRole" placeholder="Role">
+  <input id="resPackage" type="number" placeholder="Package (LPA)">
+  <input id="resJoinDate" type="date">
+  <button onclick="createResult()">Add Result</button>
+  <div id="resResult"></div>
+  <button onclick="loadResults()">View Results</button>
+  <ul id="resultsList"></ul>
+</div>
+
+<script src="js/result.js"></script>
+<script>
+    // ✅ Logout function for the nav link
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

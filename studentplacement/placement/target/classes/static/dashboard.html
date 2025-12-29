@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Officer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 id="welcomeMsg" style="text-align: center;">Welcome</h2>
+
+        <div id="controls">
+            <button onclick="window.location.href='manage-applications.html'">Manage Applications</button>
+            
+            <button onclick="window.location.href='company.html'">Manage Companies</button>
+            <button onclick="window.location.href='drive.html'">Manage Drives</button>
+            <button onclick="window.location.href='results.html'">View Results</button>
+            <button onclick="logout()" class="btn-danger">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+        const email = localStorage.getItem("email");
+
+        if (!token) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("welcomeMsg").textContent = "Welcome, " + email;
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

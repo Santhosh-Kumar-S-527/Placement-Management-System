@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Dashboard | Placement System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <div class="container">
+    <header style="display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="margin: 0;">Welcome, <span id="userEmail"></span> 👋</h2>
+      <button class="btn-danger" style="width: auto;" onclick="logout()">Logout</button>
+    </header>
+
+    <main style="margin-top: 20px;">
+      <h2>Add New Company</h2>
+      <input type="text" id="companyName" placeholder="Company Name" required>
+      <input type="text" id="companyRole" placeholder="Role (e.g., SDE)" required>
+      <input type="text" id="companyPackage" placeholder="Package (e.g., 10LPA)" required>
+      <input type="text" id="companyEligibility" placeholder="Eligibility (e.g., 7.5 CGPA)" required>
+      
+      <button id="addCompanyBtn">Add Company</button>
+      <p id="companyResult"></p>
+
+      <hr style="border-color: var(--bg-tertiary); margin: 20px 0;">
+
+      <h2>Registered Companies</h2>
+      <ul id="companiesList"></ul>
+    </main>
+  </div>
+
+  <script src="js/company.js"></script>
+</body>
+</html>

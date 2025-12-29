@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css"> </head>
+<body>
+
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 id="welcome">Student Portal</h2>
+            <button onclick="logout()" class="btn-danger" style="width: auto;">Logout</button>
+        </header>
+
+        <div>
+            <h3>Available Companies</h3>
+            <table class="company-table"> <thead>
+                    <tr><th>Name</th><th>Role</th><th>Package</th><th>Eligibility</th><th>Action</th></tr>
+                </thead>
+                <tbody id="companyList">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+</body>
+</html>

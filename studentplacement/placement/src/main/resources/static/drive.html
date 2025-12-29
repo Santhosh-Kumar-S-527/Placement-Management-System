@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Drives</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="manage-applications.html">Manage Applications</a>
+      <a href="company.html">Manage Companies</a>
+      <a href="results.html">View Results</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Schedule New Drive</h2>
+        <input id="driveCompanyId" type="number" placeholder="Company ID">
+        <input id="driveRole" type="text" placeholder="Role (e.g., SDE)">
+        <input id="driveDate" type="date">
+        <button onclick="createDrive()">Create Drive</button>
+
+        <hr style="border-color: var(--bg-tertiary); margin: 20px 0;">
+
+        <h2>Scheduled Drives</h2>
+        <ul id="drivesList">
+            </ul>
+    </div>
+
+    <script src="js/drive.js"></script>
+    <script>
+        // Logout function for the nav link
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+        
+        // Load drives when the page is opened
+        window.onload = loadDrives;
+    </script>
+</body>
+</html>

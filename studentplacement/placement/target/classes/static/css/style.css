@@ -1,0 +1,170 @@
+:root {
+    --bg-primary: #0f172a;  /* slate-900 */
+    --bg-secondary: #1e293b; /* slate-800 */
+    --bg-tertiary: #334155; /* slate-700 */
+    --text-primary: #f8fafc; /* slate-50 */
+    --text-secondary: #cbd5e1; /* slate-300 */
+    --accent: #2563eb; /* blue-600 */
+    --accent-hover: #1d4ed8; /* blue-700 */
+    --danger: #ef4444; /* red-500 */
+    --danger-hover: #dc2626; /* red-600 */
+    --success: #22c55e; /* green-500 */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card {
+    background: var(--bg-secondary);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    width: 320px;
+    text-align: center;
+}
+
+/* Auth Page (Login/Register) Specifics */
+.auth-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.auth-body h2 {
+    margin-top: 0;
+    color: var(--text-primary);
+}
+
+.auth-body p {
+    color: var(--text-secondary);
+}
+
+.auth-body a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+.auth-body a:hover {
+    text-decoration: underline;
+}
+
+/* Form Elements */
+input, select, textarea {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    box-sizing: border-box; /* Important for 100% width */
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    box-sizing: border-box;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+}
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+/* Navigation */
+nav {
+    background: var(--bg-secondary);
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+nav a {
+    color: var(--text-secondary);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: var(--text-primary);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--bg-tertiary);
+}
+th {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+td button {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Lists */
+ul {
+    list-style: none;
+    padding: 0;
+}
+ul li {
+    background-color: var(--bg-tertiary);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+}
+
+/* Result/Feedback Text */
+#companyResult, #resResult {
+    margin-top: 10px;
+    color: var(--success);
+    font-weight: 600;
+    text-align: center;
+}
